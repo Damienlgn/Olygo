@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Olygo | Accueil</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">⛽<span> Olygo</span></div>
+        <div id="status" class="status-badge">Connexion...</div>
+    </header>
+
+    <main class="app-container">
+        <aside class="sidebar">
+            <section class="sidebar-section">
+                <h3><i class="fa-solid fa-trophy"></i> Records Nationaux</h3>
+                <div id="national-records" class="price-grid"></div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3 style="margin-top: 25px;"><i class="fa-solid fa-map-location-dot"></i> Le moins cher ici</h3>
+                <p class="hint">Mise à jour auto selon la carte</p>
+                <div id="local-best" class="local-list"></div>
+            </section>
+        </aside>
+
+        <div id="map-container" style="flex: 1; position: relative;">
+            
+            <div class="search-container">
+                <i class="fa-solid fa-location-dot search-icon"></i>
+                <input type="text" id="search-input" list="station-suggestions" placeholder="Ville ou Code Postal..." onkeyup="handleSearch(event)">
+                
+                <datalist id="station-suggestions"></datalist>
+
+                <button onclick="executeSearch()" title="Rechercher">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div id="map" style="height: 100%; width: 100%;"></div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
